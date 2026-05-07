@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "face-swap"
+version = "0.1.0"
+description = "Two-pass fal/Klein head-swap pipeline for Charlie's Tale marble bust images"
+requires-python = ">=3.11"
+dependencies = [
+    "fal-client>=0.8.0",
+    "pillow>=10.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
