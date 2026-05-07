@@ -18,3 +18,15 @@ def test_second_pass_prompt_limits_edit_to_face_and_blank_eyes() -> None:
     )
     assert "Do not alter the helmet or body" in prompts.material_consistency
     assert "do not re-light or re-texture the image" in prompts.material_consistency
+
+
+def test_prompts_keep_face_neck_and_body_uncracked() -> None:
+    prompts = load_prompt_templates()
+
+    assert "Do not add cracks to the face, neck, or exposed body surfaces" in prompts.head_swap
+    assert "Do not add cracks to the face, neck, or exposed body surfaces" in (
+        prompts.material_consistency
+    )
+    assert "Keep cracks and glowing fissures only on the helmet, armor, and outer bust" in (
+        prompts.material_consistency
+    )
